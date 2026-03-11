@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Liste des Plats</h2>
+    <a href="{% url 'ajouter_plat' %}" class="btn btn-success mb-3">Ajouter un plat</a>
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Nom</th><th>Description</th><th>Prix</th><th>Image</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for plat in plats %}
+            <tr>
+                <td>{{ plat.nom }}</td>
+                <td>{{ plat.description }}</td>
+                <td>{{ plat.prix }} $</td>
+                <td>
+                    {% if plat.image %}
+                        <img src="{{ plat.image.url }}" width="80">
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'modifier_plat' plat.id %}" class="btn btn-warning btn-sm">Modifier</a>
+                    <a href="{% url 'supprimer_plat' plat.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

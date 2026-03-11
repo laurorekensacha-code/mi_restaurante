@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3 text-center">Tableau de bord</h2>
+
+    <!-- Message de bienvenue -->
+    <div class="alert alert-info text-center">
+        Salut, {{ user.username }} !
+        {% if user.profile.image %}
+  <img src="{{ user.profile.image.url }}" alt="{{ user.username }}" 
+       class="rounded-circle" width="100" height="100">
+{% else %}
+  <img src="{% static 'images/default.jpg' %}" alt="default profile" 
+       class="rounded-circle" width="100" height="100">
+{% endif %}
+    </div>
+
+    <!-- Résumé des commandes -->
+    <h4 class="mb-3">Vos dernières commandes :</h4>
+
+
+
+
+<!-- Bouton pour modifier -->
+<p>
+    <a href="{% url 'edit_profile' %}" class="btn btn-primary">Modifier ma photo de profil</a>
+</p>
+
+    <div class="row">
+        {% for commande in commandes %}
+        <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Commande #{{ commande.id }}</h5>
+                    <p class="card-text">
+                        Date : {{ commande.date|date:"d/m/Y H:i" }} <br>
+                        Total : <strong>{{ commande.total|floatformat:2 }} $</strong>
+                    </p>
+                    <p class="card-text">
+                        <em>Plats :</em>
+                        {% for plat in commande.plats.all %}
+                            {{ plat.nom }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Aucun plat
+                        {% endfor %}
+                        <br>
+                        <em>Boissons :</em>
+                        {% for boisson in commande.boissons.all %}
+                            {{ boisson.nom }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Aucune boisson
+                        {% endfor %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-warning text-center">
+                Aucune commande pour l’instant.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

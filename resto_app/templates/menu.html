@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">plats</h2>
+
+    <div class="row">
+        {% for plat in plats %}
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                {% if plat.image %}
+                <img src="{{ plat.image.url }}" class="card-img-top" alt="{{ plat.nom }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ plat.nom }}</h5>
+                    <p class="card-text">{{ plat.description|truncatewords:15 }}</p>
+                    <p class="card-text"><strong>{{ plat.prix|floatformat:2 }} $</strong></p>
+                    <a href="{% url 'ajouter_panier' 'plat' plat.pk %}" class="btn btn-primary btn-sm w-100">
+                        Ajouter au panier
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3 class="mt-4">Boissons</h3>
+    <div class="row">
+        {% for boisson in boissons %}
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <div class="card h-100 shadow-sm w-100">
+                {% if boisson.image %}
+                <img src="{{ boisson.image.url }}" class="card-img-top" alt="{{ boisson.nom }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ boisson.nom }}</h5>
+                    <p class="card-text">{{ boisson.description|truncatewords:15 }}</p>
+                    <p class="card-text"><strong>{{ boisson.prix|floatformat:2 }} $</strong></p>
+                    <a href="{% url 'ajouter_panier' 'boisson' boisson.pk %}" class="btn btn-primary btn-sm w-100">
+                        Ajouter au panier
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

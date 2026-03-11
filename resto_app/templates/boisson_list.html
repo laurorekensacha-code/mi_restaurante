@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Liste des Boissons</h2>
+    <a href="{% url 'ajouter_boisson' %}" class="btn btn-success mb-3">Ajouter une boisson</a>
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Nom</th><th>Description</th><th>Prix</th><th>Image</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for boisson in boissons %}
+            <tr>
+                <td>{{ boisson.nom }}</td>
+                <td>{{ boisson.description }}</td>
+                <td>{{ boisson.prix }} $</td>
+                <td>
+                    {% if boisson.image %}
+                        <img src="{{ boisson.image.url }}" width="80">
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'modifier_boisson' boisson.id %}" class="btn btn-warning btn-sm">Modifier</a>
+                    <a href="{% url 'supprimer_boisson' boisson.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Mes commandes</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Plats</th>
+                <th>Boissons</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for commande in commandes %}
+            <tr>
+                <td>{{ commande.id }}</td>
+                <td>{{ commande.date|date:"d/m/Y H:i" }}</td>
+                <td>
+                    {% for plat in commande.plats.all %}
+                        {{ plat.nom }} ({{ plat.prix }} $)<br>
+                    {% endfor %}
+                </td>
+                <td>
+                    {% for boisson in commande.boissons.all %}
+                        {{ boisson.nom }} ({{ boisson.prix }} $)<br>
+                    {% endfor %}
+                </td>
+                <td>{{ commande.total }} $</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">Aucune commande pour le moment.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+/* --- Style global --- */
+body {
+    background-color: #f8f9fa; /* gris clair */
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #333;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background-color: #343a40 !important;
+}
+.navbar-brand {
+    font-weight: bold;
+    color: #ffc107 !important; /* jaune doré */
+}
+.navbar-nav .nav-link {
+    color: #fff !important;
+}
+.navbar-nav .nav-link:hover {
+    color: #ffc107 !important;
+}
+
+/* --- Titres --- */
+h2, h3, h4 {
+    font-weight: 600;
+    color: #343a40;
+}
+
+/* --- Cartes plats/boissons --- */
+.card {
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s ease-in-out;
+}
+.card:hover {
+    transform: scale(1.03);
+}
+.card-img-top {
+    height: 200px;
+    object-fit: cover; /* recadrer sans déformer */
+}
+.card-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+.card-text {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* --- Boutons --- */
+.btn-primary {
+    background-color: #28a745; /* vert */
+    border: none;
+}
+.btn-primary:hover {
+    background-color: #218838;
+}
+.btn-success {
+    background-color: #ffc107; /* jaune doré */
+    border: none;
+    color: #343a40;
+}
+.btn-success:hover {
+    background-color: #e0a800;
+    color: #fff;
+}
+
+/* --- Panier --- */
+.panier h2 {
+    color: #343a40;
+    margin-bottom: 20px;
+}
+.panier ul {
+    list-style: none;
+    padding: 0;
+}
+.panier li {
+    margin-bottom: 10px;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #343a40;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}
+footer a {
+    color: #ffc107;
+    margin: 0 10px;
+    text-decoration: none;
+}
+footer a:hover {
+    color: #fff;
+}

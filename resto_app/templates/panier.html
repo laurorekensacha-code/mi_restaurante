@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3 text-center">Votre panier</h2>
+
+    <!-- Section plats -->
+    <h4>Plats</h4>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Nom</th>
+                    <th>Prix</th>
+                    <th>Quantité</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for plat in plats %}
+                <tr>
+                    <td>{{ plat.objet.nom }}</td>
+                    <td>{{ plat.objet.prix|floatformat:2 }} $</td>
+                    <td>{{ plat.quantite }}</td>
+                    <td>
+                        <a href="{% url 'modifier_quantite' 'plat' plat.objet.pk 'moins' %}" class="btn btn-sm btn-outline-secondary">-</a>
+                        <a href="{% url 'modifier_quantite' 'plat' plat.objet.pk 'plus' %}" class="btn btn-sm btn-outline-secondary">+</a>
+                        <a href="{% url 'supprimer_du_panier' 'plat' plat.objet.pk %}" class="btn btn-sm btn-danger">Supprimer</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="text-center">Aucun plat dans le panier</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Section boissons -->
+    <h4>Boissons</h4>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Nom</th>
+                    <th>Prix</th>
+                    <th>Quantité</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for boisson in boissons %}
+                <tr>
+                    <td>{{ boisson.objet.nom }}</td>
+                    <td>{{ boisson.objet.prix|floatformat:2 }} $</td>
+                    <td>{{ boisson.quantite }}</td>
+                    <td>
+                        <a href="{% url 'modifier_quantite' 'boisson' boisson.objet.pk 'moins' %}" class="btn btn-sm btn-outline-secondary">-</a>
+                        <a href="{% url 'modifier_quantite' 'boisson' boisson.objet.pk 'plus' %}" class="btn btn-sm btn-outline-secondary">+</a>
+                        <a href="{% url 'supprimer_du_panier' 'boisson' boisson.objet.pk %}" class="btn btn-sm btn-danger">Supprimer</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="text-center">Aucune boisson dans le panier</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Total -->
+    <div class="mt-4 text-end">
+        <h4>Total à payer : <strong>{{ total|floatformat:2 }} $</strong></h4>
+        <a href="{% url 'valider_commande' %}" class="btn btn-success">
+            <i class="fas fa-check"></i> Valider la commande
+        </a>
+    </div>
+</div>
+{% endblock %}

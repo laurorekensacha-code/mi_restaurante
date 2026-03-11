@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3 text-center">Modifier ma photo de profil</h2>
+
+    <!-- Aperçu de la photo actuelle -->
+    <div class="text-center mb-3">
+        {% if user.profile.image %}
+            <img src="{{ user.profile.image.url }}" alt="{{ user.username }}" 
+                 class="rounded-circle" width="120" height="120">
+        {% else %}
+            <img src="{% static 'images/default.jpg' %}" alt="default profile" 
+                 class="rounded-circle" width="120" height="120">
+        {% endif %}
+    </div>
+
+    <!-- Formulaire -->
+    <form method="post" enctype="multipart/form-data" class="text-center">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Sauvegarder</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+{% endblock %}
+
